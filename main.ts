@@ -59,5 +59,13 @@ if (!text.includes('\n• ') || !text.endsWith('land forgiven.')) {
   console.error('gate fail: listing needs its feature list and closing invitation');
   process.exit(1);
 }
+if (text.includes('  ')) {
+  console.error('gate fail: listing must not carry double spaces');
+  process.exit(1);
+}
+if (text !== text.trim()) {
+  console.error('gate fail: listing must not carry edge whitespace');
+  process.exit(1);
+}
 console.log(`entry.txt written: ${chars}/500 characters`);
 console.log(text);
